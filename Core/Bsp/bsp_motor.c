@@ -47,52 +47,40 @@ void MotorR_Speed(int16_t speed_mm_s) {
     }
 }
 
-/* 前进：两轮同速向前 */
+/* 前进：两轮同速向前 (开环测试，暂不使用PID) */
 void Move_Forward(int16_t speed_mm_s) {
     MotorL.target_velocity = (float)speed_mm_s;
     MotorR.target_velocity = (float)speed_mm_s;
 
-    float MotorL_output = PID_Incremental_Compute(&MotorL_PID, MotorL.target_velocity, MotorL.velocity);
-    float MotorR_output = PID_Incremental_Compute(&MotorR_PID, MotorR.target_velocity, MotorR.velocity);
-
-    MotorL_Speed((int16_t)MotorL_output);
-    MotorR_Speed((int16_t)MotorR_output);
+    MotorL_Speed(speed_mm_s);
+    MotorR_Speed(speed_mm_s);
 }
 
-/* 后退：两轮同速向后 */
+/* 后退：两轮同速向后 (开环测试，暂不使用PID) */
 void Move_Backward(int16_t speed_mm_s) {
     MotorL.target_velocity = (float)speed_mm_s;
     MotorR.target_velocity = (float)speed_mm_s;
 
-    float MotorL_output = PID_Incremental_Compute(&MotorL_PID, MotorL.target_velocity, MotorL.velocity);
-    float MotorR_output = PID_Incremental_Compute(&MotorR_PID, MotorR.target_velocity, MotorR.velocity);
-
-    MotorL_Speed(-(int16_t)MotorL_output);
-    MotorR_Speed(-(int16_t)MotorR_output);
+    MotorL_Speed(-speed_mm_s);
+    MotorR_Speed(-speed_mm_s);
 }
 
-/* 原地左转：左轮后退，右轮前进 */
+/* 原地左转：左轮后退，右轮前进 (开环测试，暂不使用PID) */
 void Turn_Left(int16_t speed_mm_s) {
     MotorL.target_velocity = (float)speed_mm_s;
     MotorR.target_velocity = (float)speed_mm_s;
 
-    float MotorL_output = PID_Incremental_Compute(&MotorL_PID, MotorL.target_velocity, MotorL.velocity);
-    float MotorR_output = PID_Incremental_Compute(&MotorR_PID, MotorR.target_velocity, MotorR.velocity);
-
-    MotorL_Speed(-(int16_t)MotorL_output);
-    MotorR_Speed((int16_t)MotorR_output);
+    MotorL_Speed(-speed_mm_s);
+    MotorR_Speed(speed_mm_s);
 }
 
-/* 原地右转：左轮后退，右轮前进 */
+/* 原地右转：左轮前进，右轮后退 (开环测试，暂不使用PID) */
 void Turn_Right(int16_t speed_mm_s) {
     MotorL.target_velocity = (float)speed_mm_s;
     MotorR.target_velocity = (float)speed_mm_s;
 
-    float MotorL_output = PID_Incremental_Compute(&MotorL_PID, MotorL.target_velocity, MotorL.velocity);
-    float MotorR_output = PID_Incremental_Compute(&MotorR_PID, MotorR.target_velocity, MotorR.velocity);
-
-    MotorL_Speed((int16_t)MotorL_output);
-    MotorR_Speed(-(int16_t)MotorR_output);
+    MotorL_Speed(speed_mm_s);
+    MotorR_Speed(-speed_mm_s);
 }
 
 /* 停止 */
